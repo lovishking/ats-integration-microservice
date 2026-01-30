@@ -1,3 +1,7 @@
+<img width="1302" height="890" alt="image" src="https://github.com/user-attachments/assets/8a56f621-ae44-47fb-a365-8062030f426b" />
+<img width="1303" height="895" alt="Screenshot 2026-01-30 183245" src="https://github.com/user-attachments/assets/405ff1e3-b0d2-4786-b8ff-8512b895776e" />
+<img width="1301" height="890" alt="Screenshot 2026-01-30 183354" src="https://github.com/user-attachments/assets/8f529e6d-b6fd-4ec6-adff-a10165e3ec25" />
+
 # ATS Integration Microservice
 
 A serverless Python microservice that integrates with **BreezyHR ATS** (Applicant Tracking System), providing a unified REST API for managing jobs, candidates, and applications.
