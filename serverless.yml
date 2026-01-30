@@ -1,0 +1,57 @@
+service: ats-integration-service
+
+frameworkVersion: "3"
+
+useDotenv: true
+
+provider:
+  name: aws
+  runtime: python3.9
+  stage: ${opt:stage, 'dev'}
+  region: ${opt:region, 'us-east-1'}
+  environment:
+    BREEZY_EMAIL: ${env:BREEZY_EMAIL}
+    BREEZY_PASSWORD: ${env:BREEZY_PASSWORD}
+    BREEZY_COMPANY_ID: ${env:BREEZY_COMPANY_ID}
+    BREEZY_BASE_URL: ${env:BREEZY_BASE_URL, 'https://api.breezy.hr/v3'}
+  httpApi:
+    cors: true
+
+functions:
+  getJobs:
+    handler: handler.get_jobs
+    events:
+      - httpApi:
+          path: /jobs
+          method: GET
+    timeout: 30
+
+  createCandidate:
+    handler: handler.create_candidate
+    events:
+      - httpApi:
+          path: /candidates
+          method: POST
+    timeout: 30
+
+  getApplications:
+    handler: handler.get_applications
+    events:
+      - httpApi:
+          path: /applications
+          method: GET
+    timeout: 30
+
+plugins:
+  - serverless-dotenv-plugin
+  - serverless-offline
+  - serverless-python-requirements
+
+custom:
+  pythonRequirements:
+    dockerizePip: false
+    slim: true
+  serverless-offline:
+    httpPort: 3000
+    noPrependStageInUrl: true
+    useChildProcesses: false

@@ -1,0 +1,15 @@
+{
+  "name": "ats-integration-service",
+  "version": "1.0.0",
+  "description": "Serverless ATS Integration Microservice",
+  "main": "handler.py",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "serverless": "^3.38.0",
+    "serverless-dotenv-plugin": "^6.0.0",
+    "serverless-offline": "^13.3.0",
+    "serverless-python-requirements": "^6.1.0"
+  }
+}
